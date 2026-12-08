@@ -1,107 +1,42 @@
-/**
- * DISCIENCE INC. - MAIN APPLICATION SCRIPT
- * Coordinates Lucide icons, cookie consent banner, modal handlers, and global utilities.
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons
-  if (window.lucide) {
-    window.lucide.createIcons();
+/* Menu, service picker, cookie choice */
+(function () {
+  var menu = document.querySelector('.menu'), nav = document.getElementById('nav');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = open ? 'Close' : 'Menu';
   }
-
-  // Dynamic Current Year
-  const yearElements = document.querySelectorAll('.current-year');
-  const currentYear = new Date().getFullYear();
-  yearElements.forEach((el) => {
-    el.textContent = currentYear;
+  menu.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
-  // Cookie Consent Handling
-  const cookieBanner = document.getElementById('cookieBanner');
-  const cookieSettingsModal = document.getElementById('cookieSettingsModal');
-  const acceptCookiesBtn = document.getElementById('acceptCookiesBtn');
-  const rejectCookiesBtn = document.getElementById('rejectCookiesBtn');
-  const openCookieSettingsBtn = document.getElementById('openCookieSettingsBtn');
-  const closeCookieSettingsBtn = document.getElementById('closeCookieSettingsBtn');
-  const saveCookieSettingsBtn = document.getElementById('saveCookieSettingsBtn');
-  const analyticsConsentCheckbox = document.getElementById('analyticsConsentCheckbox');
-
-  if (window.DiScienceStorage && cookieBanner) {
-    const existingConsent = window.DiScienceStorage.getCookieConsent();
-
-    if (!existingConsent) {
-      setTimeout(() => {
-        cookieBanner.classList.add('is-active');
-      }, 800);
+  var links = document.querySelectorAll('.picker li a'), frames = document.querySelectorAll('.frames img');
+  links.forEach(function (link, i) {
+    function show() {
+      links.forEach(function (l, j) { l.classList.toggle('on', i === j); });
+      frames.forEach(function (f, j) { f.classList.toggle('on', i === j); });
     }
+    link.addEventListener('mouseenter', show);
+    link.addEventListener('focus', show);
+  });
 
-    if (acceptCookiesBtn) {
-      acceptCookiesBtn.addEventListener('click', () => {
-        window.DiScienceStorage.setCookieConsent('accepted', { essential: true, analytics: true });
-        cookieBanner.classList.remove('is-active');
-      });
-    }
-
-    if (rejectCookiesBtn) {
-      rejectCookiesBtn.addEventListener('click', () => {
-        window.DiScienceStorage.setCookieConsent('rejected', { essential: true, analytics: false });
-        cookieBanner.classList.remove('is-active');
-      });
-    }
-
-    if (openCookieSettingsBtn && cookieSettingsModal) {
-      openCookieSettingsBtn.addEventListener('click', () => {
-        cookieSettingsModal.classList.add('is-open');
-      });
-    }
-
-    if (closeCookieSettingsBtn && cookieSettingsModal) {
-      closeCookieSettingsBtn.addEventListener('click', () => {
-        cookieSettingsModal.classList.remove('is-open');
-      });
-    }
-
-    if (saveCookieSettingsBtn && cookieSettingsModal) {
-      saveCookieSettingsBtn.addEventListener('click', () => {
-        const isAnalyticsChecked = analyticsConsentCheckbox ? analyticsConsentCheckbox.checked : false;
-        window.DiScienceStorage.setCookieConsent('custom', { essential: true, analytics: isAnalyticsChecked });
-        cookieSettingsModal.classList.remove('is-open');
-        cookieBanner.classList.remove('is-active');
-      });
-    }
-
-    // Close modal on backdrop click
-    if (cookieSettingsModal) {
-      cookieSettingsModal.addEventListener('click', (e) => {
-        if (e.target === cookieSettingsModal) {
-          cookieSettingsModal.classList.remove('is-open');
-        }
-      });
-    }
-  }
-});
-// Animated counter on scroll
-function animateCounters() {
-  const counters = document.querySelectorAll('.counter-number');
-  if (!counters.length) return;
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting || entry.target.dataset.animated) return;
-      entry.target.dataset.animated = 'true';
-      const target = parseInt(entry.target.dataset.target || '0', 10);
-      const duration = 1800;
-      const start = performance.now();
-      function step(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        entry.target.textContent = Math.round(ease * target) + (entry.target.dataset.suffix || '');
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+  /* The choice is stored under the same key as the previous site. If you add analytics
+     later, load it only when preferences.analytics is true. */
+  var KEY = 'discience_cookie_consent_v1', box = document.querySelector('.cookie'), saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  box.hidden = !!saved;
+  box.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var yes = b.value === 'accepted';
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ status: b.value, preferences: { essential: true, analytics: yes }, timestamp: new Date().toISOString() }));
+      } catch (e) {}
+      box.hidden = true;
     });
-  }, { threshold: 0.4 });
-  counters.forEach(c => obs.observe(c));
-}
-animateCounters();
-
+  });
+  document.querySelector('[data-cookies]').addEventListener('click', function () {
+    box.hidden = false;
+    box.querySelector('button').focus();
+  });
+})();

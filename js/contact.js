@@ -1,155 +1,102 @@
-/**
- * DISCIENCE INC. - CONTACT FORM MODULE
- * Real-time form validation, LocalStorage persistence, and submission management.
- */
+/* Contact form: emails each message to CONTACT_EMAIL through FormSubmit (formsubmit.co).
+   The first message sent from the live site triggers a one-time activation email to that
+   address. Click the link in it, and every later message arrives as normal email.
+   To change the address, edit it here and in the form's "action" in contact.html. */
+(function () {
+  var CONTACT_EMAIL = 'hussam.zeeshan@discienceinc.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
 
-document.addEventListener('DOMContentLoaded', () => {
-  const contactForm = document.getElementById('discienceContactForm');
-  const alertSuccess = document.getElementById('contactSuccessAlert');
-  const alertError = document.getElementById('contactErrorAlert');
-  const inquiriesListContainer = document.getElementById('inquiriesList');
-  const toggleInquiriesBtn = document.getElementById('toggleInquiriesBtn');
+  var form = document.getElementById('contact-form'), button = form.querySelector('button[type=submit]');
+  var sent = document.getElementById('sent'), failed = document.getElementById('failed');
+  var f = form.elements, label = button.textContent;
+  form.noValidate = true;
 
-  if (!contactForm) return;
-
-  const fields = {
-    fullName: document.getElementById('fullName'),
-    email: document.getElementById('email'),
-    phone: document.getElementById('phone'),
-    subject: document.getElementById('subject'),
-    message: document.getElementById('message')
-  };
-
-  // Helper validation functions
-  const validateEmail = (email) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
-
-  const validateField = (input, condition) => {
-    if (!condition) {
-      input.classList.add('is-invalid');
-      return false;
-    } else {
-      input.classList.remove('is-invalid');
-      return true;
-    }
-  };
-
-  // Render stored submissions
-  const renderStoredInquiries = () => {
-    if (!inquiriesListContainer || !window.DiScienceStorage) return;
-    const inquiries = window.DiScienceStorage.getInquiries();
-
-    if (inquiries.length === 0) {
-      inquiriesListContainer.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.875rem;">No local inquiries saved yet.</p>';
-      return;
-    }
-
-    inquiriesListContainer.innerHTML = inquiries.map((item) => `
-      <div class="inquiry-item">
-        <div class="inquiry-meta">
-          <span><strong>${escapeHtml(item.fullName)}</strong> (${escapeHtml(item.email)})</span>
-          <span>${new Date(item.submittedAt).toLocaleDateString()}</span>
-        </div>
-        <div style="font-weight: 600; color: var(--primary-navy); margin-bottom: 2px;">Subject: ${escapeHtml(item.subject)}</div>
-        <p style="color: var(--text-secondary); line-height: 1.4;">${escapeHtml(item.message)}</p>
-      </div>
-    `).join('');
-  };
-
-  const escapeHtml = (str) => {
-    return String(str).replace(/[&<>"']/g, (m) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[m]));
-  };
-
-  if (toggleInquiriesBtn) {
-    toggleInquiriesBtn.addEventListener('click', () => {
-      if (inquiriesListContainer) {
-        inquiriesListContainer.classList.toggle('is-expanded');
-        renderStoredInquiries();
-      }
-    });
-  }
-
-  // Live input validation
-  if (fields.fullName) {
-    fields.fullName.addEventListener('input', () => {
-      validateField(fields.fullName, fields.fullName.value.trim().length >= 2);
-    });
-  }
-
-  if (fields.email) {
-    fields.email.addEventListener('input', () => {
-      validateField(fields.email, validateEmail(fields.email.value.trim()));
-    });
-  }
-
-  if (fields.subject) {
-    fields.subject.addEventListener('input', () => {
-      validateField(fields.subject, fields.subject.value.trim().length >= 3);
-    });
-  }
-
-  if (fields.message) {
-    fields.message.addEventListener('input', () => {
-      validateField(fields.message, fields.message.value.trim().length >= 10);
-    });
-  }
-
-  // Form submission handler
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const isNameValid = validateField(fields.fullName, fields.fullName.value.trim().length >= 2);
-    const isEmailValid = validateField(fields.email, validateEmail(fields.email.value.trim()));
-    const isSubjectValid = validateField(fields.subject, fields.subject.value.trim().length >= 3);
-    const isMsgValid = validateField(fields.message, fields.message.value.trim().length >= 10);
-
-    if (!isNameValid || !isEmailValid || !isSubjectValid || !isMsgValid) {
-      if (alertError) {
-        alertError.style.display = 'block';
-        alertError.textContent = 'Please fill out all required fields with valid information.';
-      }
-      return;
-    }
-
-    if (alertError) alertError.style.display = 'none';
-
-    // Prepare record
-    const inquiryData = {
-      fullName: fields.fullName.value.trim(),
-      email: fields.email.value.trim(),
-      phone: fields.phone ? fields.phone.value.trim() : '',
-      subject: fields.subject.value.trim(),
-      message: fields.message.value.trim()
-    };
-
-    // Save to LocalStorage
-    if (window.DiScienceStorage) {
-      const saved = window.DiScienceStorage.saveInquiry(inquiryData);
-      if (saved) {
-        if (alertSuccess) {
-          alertSuccess.style.display = 'block';
-          alertSuccess.innerHTML = `
-            <strong>Thank you! We have received your submission.</strong><br>
-            <span style="font-size: 0.8125rem;">Your inquiry has been successfully stored in your browser's LocalStorage. Please note that this is a static frontend deployment and data is saved locally on your device rather than sent over an email server.</span>
-          `;
-        }
-        contactForm.reset();
-        renderStoredInquiries();
-      } else {
-        if (alertError) {
-          alertError.style.display = 'block';
-          alertError.textContent = 'Unable to save inquiry to browser storage. LocalStorage may be disabled or full.';
-        }
-      }
-    }
+  var wanted = new URLSearchParams(location.search).get('service');
+  Array.prototype.forEach.call(f.service.options, function (o) {
+    if (wanted && o.dataset.key === wanted) f.service.value = o.value;
   });
 
-  renderStoredInquiries();
-});
+  var rules = {
+    name: function (v) { return v.length >= 2 ? '' : 'Enter your name.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email address like name@company.com.'; },
+    message: function (v) { return v.length >= 10 ? '' : 'Tell us a little more, at least 10 characters.'; }
+  };
+  function check(name) {
+    var text = rules[name](f[name].value.trim());
+    document.getElementById(name + '-err').textContent = text;
+    f[name].setAttribute('aria-invalid', !!text);
+    return !text;
+  }
+  Object.keys(rules).forEach(function (name) {
+    f[name].addEventListener('input', function () {
+      if (f[name].getAttribute('aria-invalid') === 'true') check(name);
+    });
+  });
+
+  function showFailure() {
+    var body = f.message.value.trim() + '\n\n' + f.name.value.trim() + '\n' + f.email.value.trim() + '\n' + f.phone.value.trim();
+    document.getElementById('mail-draft').href = 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent('Website enquiry: ' + f.service.value) + '&body=' + encodeURIComponent(body);
+    failed.hidden = false;
+    failed.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    var bad = Object.keys(rules).filter(function (n) { return !check(n); });
+    if (bad.length) { f[bad[0]].focus(); return; }
+    failed.hidden = true;
+    if (location.protocol === 'file:') { showFailure(); return; } // needs a real web address
+
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      signal: stop.signal,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim() || 'Not given',
+        service: f.service.value,
+        message: f.message.value.trim(),
+        _subject: 'Website enquiry: ' + f.service.value,
+        _replyto: f.email.value.trim(),
+        _template: 'table',
+        _captcha: 'false',
+        _honey: f._honey.value
+      })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'Not sent');
+      });
+    }).then(function () {
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    }).catch(function (err) {
+      console.warn('Contact form:', err.message);
+      showFailure();
+    }).finally(function () {
+      clearTimeout(timer);
+      button.disabled = false;
+      button.textContent = label;
+    });
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset();
+    sent.hidden = true;
+    form.hidden = false;
+    f.name.focus();
+  });
+  document.querySelector('.copy').addEventListener('click', function () {
+    var b = this;
+    if (!navigator.clipboard) { b.textContent = 'Select the address above to copy it'; return; }
+    navigator.clipboard.writeText(CONTACT_EMAIL).then(
+      function () { b.textContent = 'Address copied'; },
+      function () { b.textContent = 'Select the address above to copy it'; });
+  });
+})();

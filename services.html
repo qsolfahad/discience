@@ -1,456 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | DiScience Inc. - Technology Solutions</title>
-  <meta name="description" content="Explore DiScience technology services: BI & Data Warehouse, Cloud Migration, Data Integration, App Development, Web Development, and Quality Assurance.">
-  <meta property="og:title" content="Services - DiScience Inc.">
-  <meta property="og:description" content="Comprehensive engineering capabilities across enterprise data warehousing, cloud infrastructure, and modern mobile/web applications.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/icons/discience-logo.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180x180.png">
-
-  <!-- Self-Hosted Local Typography -->
-  <link rel="stylesheet" href="css/fonts.css">
-
-  <!-- Core CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/responsive.css">
-
-  <!-- Lucide Icons -->
-  <script src="js/lucide.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | DiScience</title>
+<meta name="description" content="BI and data warehousing, cloud migration, data integration, app and web development, and quality assurance.">
+<meta name="theme-color" content="#1d56a8">
+<meta property="og:title" content="Services | DiScience">
+<meta property="og:description" content="BI and data warehousing, cloud migration, data integration, app and web development, and quality assurance.">
+<meta property="og:type" content="website">
+<link rel="icon" sizes="32x32" href="assets/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/icons/favicon-180x180.png">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- ==========================================================================
-       HEADER & NAVIGATION
-       ========================================================================== -->
-  <header class="site-header">
-    <div class="container header-container">
-      <a href="index.html" class="brand-logo" aria-label="DiScience Home">
-        <img src="assets/icons/discience-logo.png" alt="DiScience Technology Solutions Logo" width="44" height="44">
-        <div class="brand-text">
-          <span class="brand-name">Di<span>Science</span></span>
-          <span class="brand-tagline">Technology Solutions</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link active">Services</a></li>
-          <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
-          <li><a href="expertise.html" class="nav-link">Expertise</a></li>
-          <li><a href="user-guide.html" class="nav-link">User Guide</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="contact.html" class="btn btn-primary btn-sm">Get in Touch</a>
-        <button class="mobile-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile Drawer & Overlay -->
-  <div class="mobile-drawer-overlay"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation">
-    <ul class="mobile-nav-list">
-      <li><a href="index.html" class="mobile-nav-link">Home <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="about.html" class="mobile-nav-link">About <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="services.html" class="mobile-nav-link active">Services <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="portfolio.html" class="mobile-nav-link">Portfolio <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="expertise.html" class="mobile-nav-link">Expertise <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="user-guide.html" class="mobile-nav-link">User Guide <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="contact.html" class="mobile-nav-link">Contact <i data-lucide="chevron-right"></i></a></li>
-      <li><a href="privacy.html" class="mobile-nav-link">Privacy Policy <i data-lucide="chevron-right"></i></a></li>
-    </ul>
-    <div class="mobile-drawer-cta">
-      <a href="contact.html" class="btn btn-primary" style="width: 100%;">Get in Touch</a>
-    </div>
-  </aside>
-
-  <!-- ==========================================================================
-       PAGE HERO
-       ========================================================================== -->
-  <section class="page-hero" style="position:relative;overflow:hidden;">
-    <div class="orb orb-blue" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.5;"></div>
-    <div class="orb orb-purple" style="width:300px;height:300px;bottom:0;left:-80px;opacity:0.4;"></div>
-    <div class="container page-hero-content" style="position:relative;z-index:1;">
-      <div class="kicker-badge" style="background: rgba(36, 107, 253, 0.2); color: #93C5FD; border-color: rgba(147, 197, 253, 0.3);">
-        <i data-lucide="cpu" style="width: 14px; height: 14px;"></i> What We Do
-      </div>
-      <h1 class="page-hero-title">Our Technology Services</h1>
-      <p class="page-hero-desc">
-        Comprehensive enterprise technology consulting and software engineering services designed to turn complex business ideas into intelligent, scalable digital solutions.
-      </p>
-    </div>
-  </section>
-
-  <!-- Quick Anchors Strip -->
-  <div id="service-nav" style="background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; position: sticky; top: 0; z-index: 100;">
-    <div class="container" style="display: flex; gap: 24px; overflow-x: auto; white-space: nowrap; font-size: 0.875rem; font-weight: 600;">
-      <a href="#bi-data-warehouse" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="database" style="width: 16px;"></i> BI &amp; Data Warehouse</a>
-      <a href="#cloud-migration" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="cloud" style="width: 16px;"></i> Cloud Migration</a>
-      <a href="#data-integration" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="git-merge" style="width: 16px;"></i> Data Integration</a>
-      <a href="#app-development" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="smartphone" style="width: 16px;"></i> App Development</a>
-      <a href="#web-development" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="globe" style="width: 16px;"></i> Web Development</a>
-      <a href="#quality-assurance" class="service-nav-link" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; transition: all 0.2s; color: var(--primary-navy); text-decoration: none;"><i data-lucide="check-circle" style="width: 16px;"></i> Quality Assurance</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/img/discience-emblem.png" alt="" width="190" height="184">DiScience</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="services.html" aria-current=page>Services</a><a href="portfolio.html">Work</a><a href="expertise.html">Expertise</a><a href="about.html">About</a><a href="user-guide.html">App guide</a><a class="btn" href="contact.html">Contact us</a></nav>
+</div></header>
+<main id="main">
+<section class="pagehead station"><div class="wrap"><h1>Services</h1><p class="lead">From the database to the screen in your customer's hand. Choose the part you need help with.</p></div></section>
+<nav class="jumpbar" aria-label="Services"><div class="wrap jump"><a href="#bi-data-warehouse">BI and data warehouse</a><a href="#cloud-migration">Cloud migration</a><a href="#data-integration">Data integration</a><a href="#app-development">App development</a><a href="#web-development">Web development</a><a href="#quality-assurance">Quality assurance</a></div></nav><div class="wrap">
+<section class="service two" id="bi-data-warehouse"><img class="photo" src="assets/img/bi-data-warehouse.jpg" alt="A desktop computer on a bright office desk" width="640" height="422" loading="lazy"><div class="stack"><h2>BI and data warehouse</h2><p>Bring figures from every department into one warehouse, then read them in clear reports and dashboards. We design the data model, build it on platforms such as SAP HANA and SAP BI, and tune it so reports open quickly.</p><ul class="ticks"><li>SAP BI and SAP HANA</li><li>Data warehouse design</li><li>Executive dashboards and KPIs</li><li>Faster queries and reports</li></ul><div class="actions"><a class="btn" href="contact.html?service=bi">Ask about BI</a></div></div></section>
+<section class="service two flip" id="cloud-migration"><img class="photo" src="assets/img/cloud-migration.jpg" alt="Two people working with a phone, tablet and laptop" width="640" height="422" loading="lazy"><div class="stack"><h2>Cloud migration</h2><p>We plan and carry out the move from on-premises servers to the cloud. Each workload is mapped, moved and checked in order, with backups and a way back, so your team can keep working.</p><ul class="ticks"><li>Step-by-step migration plan</li><li>Backup and failover</li><li>Cost review before and after</li><li>Secure access and networks</li></ul><div class="actions"><a class="btn" href="contact.html?service=cloud">Plan a migration</a></div></div></section>
+<section class="service two" id="data-integration"><img class="photo" src="assets/img/data-integration.jpg" alt="A laptop, phone and notebook on a wooden desk" width="640" height="422" loading="lazy"><div class="stack"><h2>Data integration</h2><p>When your ERP, cloud tools and partner systems each hold a different version of the truth, people retype data and make mistakes. We build the pipelines and API connections that keep them in step.</p><ul class="ticks"><li>ETL pipelines from many sources</li><li>API integration</li><li>Automatic data checks</li><li>ERP and SAP connectors</li></ul><div class="actions"><a class="btn" href="contact.html?service=integration">Connect your systems</a></div></div></section>
+<section class="service two flip" id="app-development"><img class="photo" src="assets/img/app-development.jpg" alt="A person using a smartphone outdoors" width="640" height="422" loading="lazy"><div class="stack"><h2>App development</h2><p>We design, build and publish mobile apps along with the cloud backend behind them. Islamic Events and Event Buddy, our own apps on Google Play, came from the same process.</p><ul class="ticks"><li>Interface design</li><li>Android and iOS development</li><li>Firebase and cloud backends</li><li>Store publishing</li></ul><div class="actions"><a class="btn" href="contact.html?service=app">Build your app</a></div></div></section>
+<section class="service two" id="web-development"><img class="photo" src="assets/img/web-development.jpg" alt="A web design open on a laptop and a tablet" width="640" height="422" loading="lazy"><div class="stack"><h2>Web development</h2><p>Company websites, customer portals and internal web apps. We build them to load fast, read well on a phone and stay easy for your team to update.</p><ul class="ticks"><li>Company websites</li><li>Customer and staff portals</li><li>Responsive, accessible layouts</li><li>Speed and search basics</li></ul><div class="actions"><a class="btn" href="contact.html?service=web">Start a website</a></div></div></section>
+<section class="service two flip" id="quality-assurance"><img class="photo" src="assets/img/quality-assurance.jpg" alt="A person reviewing images on a desktop computer" width="640" height="422" loading="lazy"><div class="stack"><h2>Quality assurance</h2><p>We test your software the way people really use it, on real devices and under load, and automate the checks that need repeating with every release.</p><ul class="ticks"><li>Automated regression tests</li><li>Performance and load testing</li><li>Testing across devices</li><li>Security checks</li></ul><div class="actions"><a class="btn" href="contact.html?service=qa">Request a QA review</a></div></div></section></div>
+<section class="close band"><div class="wrap stack">
+  <h2>Tell us what you need built</h2>
+  <p class="lead">Describe the problem in a few lines. We will reply by email with questions and a suggested next step.</p>
+  <div class="actions"><a class="btn white" href="contact.html">Start a project</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="grid">
+    <div><a class="brand" href="index.html"><img src="assets/img/discience-emblem.png" alt="" width="190" height="184">DiScience</a>
+      <p>Apps, websites and data systems for businesses and community organizations.</p></div>
+    <div><h2>Services</h2><ul><li><a href="services.html#bi-data-warehouse">BI and data warehouse</a></li><li><a href="services.html#cloud-migration">Cloud migration</a></li><li><a href="services.html#data-integration">Data integration</a></li><li><a href="services.html#app-development">App development</a></li><li><a href="services.html#web-development">Web development</a></li><li><a href="services.html#quality-assurance">Quality assurance</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="portfolio.html">Work</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Our apps</h2><ul><li><a href="https://play.google.com/store/apps/details?id=com.discience.islamicEvents&amp;hl=en" target="_blank" rel="noopener">Islamic Events</a></li><li><a href="https://play.google.com/store/apps/details?id=com.discience.eventbuddy&amp;hl=en_CA&amp;gl=US" target="_blank" rel="noopener">Event Buddy</a></li><li><a href="user-guide.html">App guide</a></li></ul></div>
   </div>
-  <style>
-    .service-nav-link.is-active { background: rgba(36,107,253,0.1); color: #246BFD !important; }
-    .highlight-check-item i { color: #246BFD; }
-  </style>
-  <script>
-    (function() {
-      var sections = ['bi-data-warehouse','cloud-migration','data-integration','app-development','web-development','quality-assurance'];
-      function updateActive() {
-        var scrollY = window.scrollY + 120;
-        var active = sections[0];
-        sections.forEach(function(id) {
-          var el = document.getElementById(id);
-          if (el && el.offsetTop <= scrollY) active = id;
-        });
-        document.querySelectorAll('.service-nav-link').forEach(function(a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + active);
-        });
-      }
-      window.addEventListener('scroll', updateActive, {passive:true});
-      updateActive();
-    })();
-  </script>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 1: BI & DATA WAREHOUSE
-       ========================================================================== -->
-  <section id="bi-data-warehouse" class="section section-white">
-    <div class="container intro-grid">
-      <div class="intro-content-block reveal-left">
-        <div class="kicker-badge">
-          <i data-lucide="database" style="width: 14px; height: 14px;"></i> Enterprise Data
-        </div>
-        <h2>BI &amp; Data Warehouse</h2>
-        <p class="intro-desc">
-          Modern enterprises run on timely, accurate insights. DiScience delivers enterprise-grade Business Intelligence (BI) and Data Warehousing architectures tailored for high-volume transactions and deep analytical reporting. We architect data cubes, dimensional models, and performant data lakes that transform fragmented data stores into strategic business advantages.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> SAP BI &amp; HANA Integration</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Scalable Data Warehousing</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Executive Dashboards &amp; KPIs</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Optimized Query Performance</div>
-        </div>
-        <a href="contact.html?service=bi" class="btn btn-primary">
-          Consult on BI &amp; Data Warehouse <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-
-      <div class="intro-visual reveal-right">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/bi-data-warehouse.png" alt="BI and Data Warehouse Architecture Visual" width="819" height="667">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 2: CLOUD MIGRATION
-       ========================================================================== -->
-  <section id="cloud-migration" class="section">
-    <div class="container intro-grid">
-      <div class="intro-visual reveal-left">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/cloud-migration.png" alt="Cloud Migration Infrastructure" width="849" height="882">
-        </div>
-      </div>
-
-      <div class="intro-content-block reveal-right">
-        <div class="kicker-badge">
-          <i data-lucide="cloud" style="width: 14px; height: 14px;"></i> Infrastructure Modernization
-        </div>
-        <h2>Cloud Migration</h2>
-        <p class="intro-desc">
-          Accelerate organizational agility and reduce infrastructural overhead through smooth, risk-managed cloud migration. DiScience plans and executes zero-data-loss transitions from legacy on-premises servers to elastic, secure cloud architectures. We modernize workloads to maximize scalability, improve disaster recovery, and ensure compliance.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Legacy to Cloud Transition</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Zero Downtime Planning</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Cloud Cost Optimization</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Resilient Failover &amp; Backup</div>
-        </div>
-        <a href="contact.html?service=cloud" class="btn btn-navy">
-          Plan Cloud Migration <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 3: DATA INTEGRATION
-       ========================================================================== -->
-  <section id="data-integration" class="section section-white">
-    <div class="container intro-grid">
-      <div class="intro-content-block reveal-left">
-        <div class="kicker-badge">
-          <i data-lucide="git-merge" style="width: 14px; height: 14px;"></i> Unified Ecosystems
-        </div>
-        <h2>Data Integration</h2>
-        <p class="intro-desc">
-          Break down corporate data silos. DiScience designs unified ETL pipelines, API middleware, and enterprise synchronization connectors. Whether combining cloud services with internal ERPs, SAP systems, or external partner interfaces, we ensure that your datasets remain synchronized, cleaned, and immediately available for decision-makers.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Multi-Source ETL Pipelines</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Real-time API Integration</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Automated Data Validation</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Enterprise ERP Connectors</div>
-        </div>
-        <a href="contact.html?service=integration" class="btn btn-primary">
-          Start Data Integration <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-
-      <div class="intro-visual reveal-right">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/data-integration.png" alt="Data Integration Pipeline Visual" width="827" height="859">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 4: APP DEVELOPMENT
-       ========================================================================== -->
-  <section id="app-development" class="section">
-    <div class="container intro-grid">
-      <div class="intro-visual reveal-left">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/app-development.png" alt="Mobile App Development" width="683" height="709">
-        </div>
-      </div>
-
-      <div class="intro-content-block reveal-right">
-        <div class="kicker-badge">
-          <i data-lucide="smartphone" style="width: 14px; height: 14px;"></i> Mobile Engineering
-        </div>
-        <h2>App Development</h2>
-        <p class="intro-desc">
-          From community scheduling tools to complex organizational apps, DiScience builds intuitive, high-performance mobile applications available on Google Play Store and iOS App Store. As demonstrated in our Islamic Events and Event Buddy products, our apps feature responsive interfaces, robust offline support, push notifications, and reliable cloud backends.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> iOS App Store Deployment</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Google Play Store Publishing</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Event Management Systems</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Offline-First Architecture</div>
-        </div>
-
-        <!-- Featured Apps Strip -->
-        <div style="background: rgba(16,27,53,0.03); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
-          <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); display: block; margin-bottom: 12px;">Our Published Mobile Applications</span>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="https://play.google.com/store/apps/details?id=com.discience.islamicEvents&hl=en" target="_blank" rel="noopener noreferrer" class="app-store-btn" style="background: linear-gradient(135deg, #059669, #047857); font-size: 0.8rem; padding: 8px 14px;">
-              <svg viewBox="0 0 24 24" fill="currentColor" style="width: 18px; height: 18px;"><path d="M3.18 23.76c.3.17.65.19.97.08l13.1-7.57-2.84-2.84-11.23 10.33zm-1.07-20.4a1.3 1.3 0 0 0-.11.52v16.24c0 .18.04.36.11.52l.07.07 9.1-9.1v-.22L2.18 3.29l-.07.07zm20.08 8.86-2.9-1.68-3.17 3.17 3.17 3.17 2.92-1.68c.83-.48.83-1.5-.02-1.98zM4.15.24L17.25 7.8l-2.84 2.84L4.15.72a.92.92 0 0 1 0-1.48V.24z"/></svg>
-              <div><span class="app-store-btn-label">Islamic Events</span><span class="app-store-btn-name">Google Play</span></div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.discience.eventbuddy&hl=en_CA&gl=US" target="_blank" rel="noopener noreferrer" class="app-store-btn" style="background: linear-gradient(135deg, #DB2777, #9D174D); font-size: 0.8rem; padding: 8px 14px;">
-              <svg viewBox="0 0 24 24" fill="currentColor" style="width: 18px; height: 18px;"><path d="M3.18 23.76c.3.17.65.19.97.08l13.1-7.57-2.84-2.84-11.23 10.33zm-1.07-20.4a1.3 1.3 0 0 0-.11.52v16.24c0 .18.04.36.11.52l.07.07 9.1-9.1v-.22L2.18 3.29l-.07.07zm20.08 8.86-2.9-1.68-3.17 3.17 3.17 3.17 2.92-1.68c.83-.48.83-1.5-.02-1.98zM4.15.24L17.25 7.8l-2.84 2.84L4.15.72a.92.92 0 0 1 0-1.48V.24z"/></svg>
-              <div><span class="app-store-btn-label">Event Buddy</span><span class="app-store-btn-name">Google Play</span></div>
-            </a>
-            <a href="user-guide.html#apps-section" class="btn btn-outline btn-sm" style="align-self: center;">View User Guide</a>
-          </div>
-        </div>
-
-        <a href="contact.html?service=app" class="btn btn-navy">
-          Build Your Mobile App <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 5: WEB DEVELOPMENT
-       ========================================================================== -->
-  <section id="web-development" class="section section-white">
-    <div class="container intro-grid">
-      <div class="intro-content-block reveal-left">
-        <div class="kicker-badge">
-          <i data-lucide="globe" style="width: 14px; height: 14px;"></i> Web Applications
-        </div>
-        <h2>Web Development</h2>
-        <p class="intro-desc">
-          We engineer dynamic, secure, and modern web applications that deliver seamless experiences across desktop, laptop, tablet, and mobile browsers. Utilizing modern web design solutions, accessible standards, and optimized performance protocols, we ensure your digital presence is fast, reliable, and built to scale.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Best Web Design Solutions</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Full Responsive Layouts</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Enterprise Web Portals</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Speed &amp; SEO Optimization</div>
-        </div>
-        <a href="contact.html?service=web" class="btn btn-primary">
-          Start Web Development <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-
-      <div class="intro-visual reveal-right">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/web-development.png" alt="Web Development Framework Visual" width="679" height="705">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       DETAILED SERVICE 6: QUALITY ASSURANCE
-       ========================================================================== -->
-  <section id="quality-assurance" class="section">
-    <div class="container intro-grid">
-      <div class="intro-visual reveal-left">
-        <div class="intro-image-frame">
-          <img src="assets/images/services/quality-assurance.png" alt="Quality Assurance & Testing" width="578" height="600">
-        </div>
-      </div>
-
-      <div class="intro-content-block reveal-right">
-        <div class="kicker-badge">
-          <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Precision Engineering
-        </div>
-        <h2>Quality Assurance</h2>
-        <p class="intro-desc">
-          Quality is non-negotiable. DiScience provides comprehensive Quality Assurance (QA) services to validate that every release operates reliably under high traffic and complex user paths. Our automated test suites, regression testing, load simulations, and security evaluations safeguard your brand's reputation and digital investments.
-        </p>
-        <div class="intro-highlights" style="margin-bottom: 24px;">
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Automated Test Suites</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Performance &amp; Load Testing</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Cross-Device Validation</div>
-          <div class="highlight-check-item"><i data-lucide="check-circle-2"></i> Continuous Support &amp; Audits</div>
-        </div>
-        <a href="contact.html?service=qa" class="btn btn-navy">
-          Request QA Assessment <i data-lucide="arrow-right" style="width: 16px;"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       CALL TO ACTION
-       ========================================================================== -->
-  <section class="section-sm">
-    <div class="container">
-      <div class="cta-banner-box reveal">
-        <div class="cta-banner-content">
-          <h2 class="cta-title">Need a Custom Technology Solution?</h2>
-          <p class="cta-desc">
-            Connect with our solution architects to plan your project requirements, estimate timelines, and build with confidence.
-          </p>
-          <div class="cta-actions">
-            <a href="contact.html" class="btn btn-primary btn-lg">
-              Get in Touch <i data-lucide="arrow-right" style="width: 18px;"></i>
-            </a>
-            <a href="portfolio.html" class="btn btn-outline-white btn-lg">
-              Explore Featured Works
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       FOOTER
-       ========================================================================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="footer-logo">
-            <img src="assets/icons/discience-logo.png" alt="DiScience Logo" width="42" height="42">
-            <span class="footer-brand-name">Di<span>Science</span></span>
-          </a>
-          <p class="footer-desc">
-            DiScience Technology Solutions: Your trusted technology partner for BI & Data Warehousing, Cloud Migration, App Development, and Quality Assurance.
-          </p>
-          <div class="footer-socials">
-            <a href="#facebook" class="social-icon-btn" aria-label="Facebook" target="_blank" rel="noopener"><i data-lucide="facebook"></i></a>
-            <a href="#twitter" class="social-icon-btn" aria-label="Twitter" target="_blank" rel="noopener"><i data-lucide="twitter"></i></a>
-            <a href="#linkedin" class="social-icon-btn" aria-label="LinkedIn" target="_blank" rel="noopener"><i data-lucide="linkedin"></i></a>
-            <a href="#youtube" class="social-icon-btn" aria-label="YouTube" target="_blank" rel="noopener"><i data-lucide="youtube"></i></a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Quick Links</h4>
-          <ul class="footer-links-list">
-            <li><a href="index.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> Home</a></li>
-            <li><a href="about.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> About Us</a></li>
-            <li><a href="services.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> Services</a></li>
-            <li><a href="portfolio.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> Portfolio</a></li>
-            <li><a href="expertise.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> Expertise</a></li>
-            <li><a href="contact.html" class="footer-link"><i data-lucide="chevron-right" style="width: 14px;"></i> Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Core Services</h4>
-          <ul class="footer-links-list">
-            <li><a href="#bi-data-warehouse" class="footer-link">BI & Data Warehouse</a></li>
-            <li><a href="#cloud-migration" class="footer-link">Cloud Migration</a></li>
-            <li><a href="#data-integration" class="footer-link">Data Integration</a></li>
-            <li><a href="#app-development" class="footer-link">App Development</a></li>
-            <li><a href="#web-development" class="footer-link">Web Development</a></li>
-            <li><a href="#quality-assurance" class="footer-link">Quality Assurance</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Contact</h4>
-          <div class="footer-contact-info">
-            <div class="footer-contact-item">
-              <i data-lucide="mail"></i>
-              <div>
-                <span>Direct Inquiries:</span><br>
-                <a href="mailto:hussam.zeeshan@discienceinc.com">hussam.zeeshan@discienceinc.com</a>
-              </div>
-            </div>
-            <div class="footer-contact-item">
-              <i data-lucide="check-circle-2"></i>
-              <div>Continuous Support & Technical Consulting</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>
-          &copy; <span class="current-year"></span> DiScience Inc. All rights reserved. Powered by DI Science.
-        </div>
-        <div class="footer-bottom-links">
-          <a href="privacy.html">Privacy &amp; Cookies Policy</a>
-          <a href="contact.html">Support</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Back to top button -->
-  <button class="back-to-top" aria-label="Back to top">
-    <i data-lucide="arrow-up"></i>
-  </button>
-
-  <!-- Modular Scripts -->
-  <script src="js/storage.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/main.js"></script>
+  <div class="legal"><span>&copy; 2026 DiScience Inc.</span><a href="mailto:hussam.zeeshan@discienceinc.com">hussam.zeeshan@discienceinc.com</a><a href="privacy.html">Privacy and cookies</a><button type="button" data-cookies>Cookie settings</button></div>
+</div></footer>
+<aside class="cookie" aria-label="Cookie choice" hidden><p>We use essential storage to run this site, and analytics only if you accept. <a href="privacy.html#sec-11">Read the policy</a></p>
+  <div><button class="btn line" type="button" value="accepted">Accept</button><button class="btn line" type="button" value="rejected">Reject</button></div></aside>
+<script src="js/main.js"></script>
 </body>
 </html>
